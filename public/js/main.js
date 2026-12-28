@@ -10,19 +10,28 @@ const $ = (id) => document.getElementById(id);
 const codeFrom = (text) => text.trim().split('#').pop().toLowerCase();
 const invited = codeFrom(location.hash);
 
+// Typing an invite over the current address only changes the #part, which
+// doesn't load the page by itself.
+addEventListener('hashchange', () => location.reload());
+
 // ---------- home ----------
+
+const badCode = () =>
+  ($('code-error').textContent = 'That doesn’t look like an invite. Paste the whole link or the 10-character code.');
 
 if (ROOM_CODE.test(invited)) {
   $('start').textContent = 'Join and play';
   $('lead').textContent = 'You’ve been invited to play. Turn your sound up, then join.';
   $('join').hidden = true;
+} else if (invited) {
+  badCode();
 }
 $('start').onclick = () => enter(ROOM_CODE.test(invited) ? invited : newRoomCode());
 $('join').onsubmit = (e) => {
   e.preventDefault();
   const code = codeFrom($('code').value);
   if (ROOM_CODE.test(code)) return enter(code);
-  $('code-error').textContent = 'That doesn’t look like an invite. Paste the whole link or the 10-character code.';
+  badCode();
 };
 
 // ---------- room ----------
@@ -30,7 +39,6 @@ $('join').onsubmit = (e) => {
 function enter(room) {
   const audio = createAudio();
   history.replaceState(null, '', `#${room}`);
-  addEventListener('hashchange', () => location.reload());
   $('home').hidden = true;
   $('room').hidden = false;
 

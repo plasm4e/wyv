@@ -42,6 +42,8 @@ input::placeholder { color: var(--soft); }
 .card p { color: var(--soft); font-size: 1.125rem; line-height: 1.5; }
 .card > .primary { min-height: 56px; font-size: 1.125rem; margin-top: 8px; }
 .card a { color: var(--cream); text-align: center; padding: 12px; }
+.card footer { color: var(--soft); font-size: 0.875rem; }
+.card footer a { color: inherit; padding: 0; }
 #join { margin-top: 16px; }
 #join label { display: block; margin-bottom: 8px; font-weight: 600; }
 #join #code-error { color: #ff9d8a; font-size: 0.9375rem; margin-top: 8px; min-height: 1.5em; }

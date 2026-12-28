@@ -46,3 +46,7 @@ itself, which keeps the delay to little more than the connection's own.
 tab, the pads and the networking pick it up without other changes.
 
 **Add an emoji:** edit `EMOJIS` in `public/js/protocol.js`.
+
+---
+
+Created with [Claude Code](https://claude.com/claude-code).
