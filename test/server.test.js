@@ -70,6 +70,14 @@ test('a third person is refused, and can enter once a seat frees up', async () =
   assert.equal((await d.next()).type, 'joined');
 });
 
+test('saying goodbye frees the seat before the socket closes', async () => {
+  const { room, a, b } = await pair();
+  b.send({ type: 'leave' });
+  assert.deepEqual(await a.next(), { type: 'peer', present: false });
+  const refreshed = await join(room);
+  assert.equal((await refreshed.next()).type, 'joined');
+});
+
 test('a reconnecting page takes its own seat back', async () => {
   const room = newRoomCode();
   const a = await join(room, 'same-client');

@@ -1,5 +1,7 @@
 # Wyv
 
+![Wyv on a laptop and a phone, two people playing together](docs/cover.png)
+
 A chat for two where the keyboard is a musical instrument. Nobody signs up: one
 person starts a room, sends the link, and both hear each other play live.
 

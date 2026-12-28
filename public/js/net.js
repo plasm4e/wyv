@@ -10,6 +10,9 @@ export class Connection {
       .join('');
     this.retries = 0;
     this.open();
+    // Hosting proxies can take ~10 s to report a closed page. Saying goodbye
+    // frees the seat at once, so a refresh doesn't find its own room full.
+    addEventListener('pagehide', () => this.send({ type: 'leave' }));
   }
 
   open() {

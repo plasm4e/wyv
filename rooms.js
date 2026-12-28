@@ -41,6 +41,10 @@ export class Rooms {
     if (!m || typeof m !== 'object') return;
     if (m.type === 'join') return this.#join(ws, m);
     if (!ws.room) return;
+    if (m.type === 'leave') {
+      this.leave(ws);
+      return ws.close(1000);
+    }
 
     const clean = sanitize(m);
     if (!clean) return;
