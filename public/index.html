@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wyv</title>
+  <meta name="description" content="A chat for two where the keyboard is a musical instrument.">
+  <meta name="theme-color" content="#1b1426">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <main id="home" class="card">
+    <img src="/icon.svg" alt="" width="72" height="72">
+    <h1>Wyv</h1>
+    <p id="lead">Chat with a friend by playing instead of typing. You hear each other live.</p>
+    <button id="start" class="primary" type="button">Start a room</button>
+    <form id="join">
+      <label for="code">Got an invite?</label>
+      <div class="row">
+        <input id="code" placeholder="Paste link or code" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="code-error">
+        <button type="submit">Join</button>
+      </div>
+      <p id="code-error" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="full" class="card" hidden>
+    <h1>This room is full</h1>
+    <p>Rooms are for two people. Try again if someone has left, or start your own.</p>
+    <button id="retry" class="primary" type="button">Try again</button>
+    <a href="/">Start a new room</a>
+  </main>
+
+  <main id="room" hidden>
+    <header>
+      <span id="status" role="status" data-state="waiting">Connecting…</span>
+      <button id="leave" type="button">Leave</button>
+    </header>
+    <section id="stage-wrap" aria-label="What you are both playing">
+      <canvas id="stage"></canvas>
+      <span class="tag friend-tag">Friend</span>
+      <span class="tag me-tag">You</span>
+      <div id="invite" hidden>
+        <p>Send this link to one friend</p>
+        <div class="row">
+          <input id="link" readonly aria-label="Invite link">
+          <button id="share" class="primary" type="button">Copy link</button>
+        </div>
+      </div>
+    </section>
+    <div id="emojis" role="group" aria-label="Reactions"></div>
+    <div id="controls">
+      <div id="tabs" role="group" aria-label="Instrument"></div>
+      <div id="octaves" role="group" aria-label="Octave">
+        <button id="down" type="button" aria-label="Octave down">◀</button>
+        <button id="up" type="button" aria-label="Octave up">▶</button>
+      </div>
+    </div>
+    <div id="pad" role="group" aria-label="Playing surface"></div>
+    <div id="floats" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
