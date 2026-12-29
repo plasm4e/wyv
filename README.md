@@ -2,6 +2,8 @@
 
 ![Wyv on a laptop and a phone, two people playing together](docs/cover.png)
 
+**Play now: https://wyv-vu9a.onrender.com**
+
 A chat for two where the keyboard is a musical instrument. Nobody signs up: one
 person starts a room, sends the link, and both hear each other play live.
 
